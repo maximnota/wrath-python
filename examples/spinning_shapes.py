@@ -6,6 +6,8 @@ Run from this folder after `maturin develop --release`:
 import math
 import wrath
 
+#hi
+
 engine = wrath.Engine("Wrath from Python", 1280, 720, ambient_color=(0.15, 0.15, 0.2, 1.0))
 engine.render.hdr = True
 engine.render.gamma_correction = True
