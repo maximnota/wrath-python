@@ -1,0 +1,21 @@
+[package]
+name = "wrath-python"
+version = "0.1.0"
+edition = "2024"
+description = "Python bindings for the Wrath game engine"
+
+[lib]
+name = "wrath"
+crate-type = ["cdylib"]
+
+[dependencies]
+#the engine straight from GitHub; `cargo update -p wrath-game-engine` pulls its latest commit
+wrath-game-engine = { git = "https://github.com/maximnota/wrath-game-engine" }
+glam = "0.34.3"
+#abi3: one build works on every Python from 3.9 up
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
